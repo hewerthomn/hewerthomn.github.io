@@ -5,7 +5,7 @@ date: 2026-09-04
 description: "Quase dez anos depois do Lero-Lero original, uma nova extensão para preencher formulários inteiros com dados fictícios, Smart Fill e profiles por página."
 categories: ["Development"]
 tags: ["chrome", "web", "browser-extension", "testing", "qa", "form-filler"]
-draft: true
+draft: false
 images: ["cover.png"]
 cover:
   image: "cover.png"
@@ -23,10 +23,7 @@ Foi daí que surgiu a extensão que gerava lero-lero diretamente no campo seleci
 
 <!--more-->
 
-<!-- IMAGEM: cover.png
-Sugestão: screenshot principal da extensão com um formulário preenchido pelo Smart Fill.
-Coloque o arquivo nesta mesma pasta do post: content/posts/13-lero-lero-form-filler/cover.png
--->
+![Lero Lero – Form Filler preenchendo um formulário](cover.png)
 
 A extensão original continuou funcionando e sendo útil durante todos esses anos, mas a forma como eu testo aplicações mudou bastante.
 
@@ -48,10 +45,7 @@ A partir disso, escolhe automaticamente um gerador adequado para nomes, e-mails,
 
 Em vez de preencher campo por campo, a ideia é simplesmente clicar em **Fill form** e deixar a extensão cuidar do restante.
 
-<!-- IMAGEM: smart-fill.png
-Sugestão: formulário preenchido com o popup aberto mostrando “Fill form” e a quantidade de campos preenchidos.
-Coloque em: content/posts/13-lero-lero-form-filler/smart-fill.png
--->
+![Smart Fill preenchendo um formulário](smart-fill.png)
 
 ## Profiles por página
 
@@ -71,10 +65,7 @@ A edição Free permite manter até três profiles locais.
 
 Também existe um editor visual que detecta os campos da página e facilita a configuração das regras sem precisar escrever os seletores CSS manualmente.
 
-<!-- IMAGEM: profiles.png
-Sugestão: tela do Profile Editor com os campos detectados e as ações por campo.
-Coloque em: content/posts/13-lero-lero-form-filler/profiles.png
--->
+![Editor de profiles do Lero Lero – Form Filler](profiles.png)
 
 ## Templates e textos
 
@@ -102,20 +93,27 @@ A ideia continua sendo resolver aquele problema bem simples do desenvolvimento:
 
 Só que agora, em vez de sair digitando `teste`, `asdf` e `123` em vários campos diferentes, dá para preencher praticamente tudo de uma vez. :smile:
 
-<!-- IMAGEM: settings.png
-Sugestão: tela de configurações mostrando opções de preenchimento e backup/restore.
-Coloque em: content/posts/13-lero-lero-form-filler/settings.png
--->
+![Configurações do Lero Lero – Form Filler](settings.png)
 
 ## Chrome Web Store
+
+<div style="text-align: center; margin: 1.5rem 0;">
+  <a
+    href="https://chromewebstore.google.com/detail/lero-lero-form-filler/cidebndmaglagjbfajjheijogjncokom"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <img
+      src="chrome-web-store.png"
+      alt="Lero Lero – Form Filler na Chrome Web Store"
+      style="width: 60%; max-width: 650px; height: auto;"
+    >
+  </a>
+</div>
 
 O **Lero Lero – Form Filler** está disponível na Chrome Web Store:
 
 [Lero Lero – Form Filler](https://chromewebstore.google.com/detail/lero-lero-form-filler/cidebndmaglagjbfajjheijogjncokom)
-
-A extensão original também continua disponível:
-
-[Adicionar Lero-Lero](https://chromewebstore.google.com/detail/adicionar-lero-lero/mbgddfahdjkafkbokdlpkjckidbcgnfk)
 
 A antiga ainda faz exatamente aquilo para o qual foi criada quase dez anos atrás: gerar um bom e velho lero-lero em um campo.
 
