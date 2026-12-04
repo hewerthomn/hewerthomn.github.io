@@ -135,7 +135,7 @@ Também criei uma documentação estática com VitePress para separar melhor as 
 O README fica como entrada rápida do projeto, enquanto a documentação completa explica instalação, configuração, dashboard, busca avançada, stack trace, feedback, notificações, auto resolve, comandos e segurança.
 
 * Repositório: [https://github.com/hewerthomn/laravel-error-tracker](https://github.com/hewerthomn/laravel-error-tracker)
-* Documentação: [https://hewerthomn.com/laravel-error-tracker/](https://hewerthomn.com/laravel-error-tracker/)
+* Documentação: [https://hewerthomn.com.br/laravel-error-tracker/](https://hewerthomn.com.br/laravel-error-tracker/)
 
 ## Conclusão
 
