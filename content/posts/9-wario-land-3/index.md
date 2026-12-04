@@ -34,7 +34,7 @@ Na era do 3DS, quando a Nintendo lançou o **Wario Land 3 na Virtual Console**, 
 
 E afim de aprender um pouco sobre a Unity 3D, uma engine para jogos,
 criei um projeto inspirado na primeira fase do Wario Land 3.
-Tem até uma versão “jogável” [aqui](https://hewerthomn.com/wario-land-3-unity/).
+Tem até uma versão “jogável” [aqui](https://hewerthomn.com.br/wario-land-3-unity/).
 
 ![Wario Land no Unity](wario-land-unity.png)
 
