@@ -16,7 +16,7 @@ portfolioitems:
     portfolioitem:
       - name: Laravel Error Tracker
         image: '/images/portfolio/laravel-error-tracker.png'
-        link: https://hewerthomn.com/laravel-error-tracker/
+        link: https://hewerthomn.com.br/laravel-error-tracker/
         linktext: 'Visitar Site do Projeto'
         description: 'Laravel Error Tracker é um package para acompanhar erros em aplicações Laravel, com dashboard, eventos detalhados, feedback de usuários e recursos para investigar regressões.'
         tags:
@@ -63,7 +63,7 @@ portfolioitems:
         image: /images/portfolio/wario-land-unity.png
         link: https://github.com/hewerthomn/wario-land-3-unity
         linktext: 'Visitar Repositório de Código'
-        description: 'Projeto com fins de aprendizado com Unity 3D que tenta criar a primeira fase do Wario Land 3 do Game Boy Color. Tem até uma versão "jogável" :joy: https://hewerthomn.com/wario-land-3-unity/'
+        description: 'Projeto com fins de aprendizado com Unity 3D que tenta criar a primeira fase do Wario Land 3 do Game Boy Color. Tem até uma versão "jogável" :joy: https://hewerthomn.com.br/wario-land-3-unity/'
         tags:
           - unity
           - game
