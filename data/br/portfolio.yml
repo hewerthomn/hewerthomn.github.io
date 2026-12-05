@@ -52,7 +52,7 @@ portfolioitems:
     portfolioitem:
       - name: Dino Lane
         image: '/images/portfolio/dino-lane.png'
-        link: https://dino.hewerthomn.com/
+        link: https://dino.hewerthomn.com.br/
         linktext: 'Visitar Site do Projeto'
         description: 'Dino Lane é um endless runner feito em Godot, inspirado no clássico dinossauro do Chrome, mas com perspectiva em lanes, obstáculos e ranking global.'
         tags:
