@@ -81,7 +81,7 @@ E claro, como todo ranking, ele também serve para passar raiva quando você mor
 
 ## Jogue
 
-O jogo está disponível aqui: [Dino Lane](https://dino.hewerthomn.com/game)
+O jogo está disponível aqui: [Dino Lane](https://dino.hewerthomn.com.br/game)
 
 No fim, Dino Lane é isso: uma pequena homenagem ao dinossauro do Chrome, mas visto por outro ângulo.
 
