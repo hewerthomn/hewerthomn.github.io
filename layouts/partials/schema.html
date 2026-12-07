@@ -1,136 +1,52 @@
-{{ if .IsHome -}}
-  <script type="application/ld+json">
-    {
-      "@context": "http://schema.org",
-      "@type": "WebSite",
-      "name": {{ .Site.Title | jsonify | safeJS }},
-      "url": "{{ .Site.BaseURL }}",
-      "description": "{{ .Site.Params.description }}",
-      "thumbnailUrl": "{{ .Site.Params.Logo | absURL }}",
-      "license": "{{ .Site.Params.license}}"
-      {{ with .Site.Params.copyright }}
-        {{ $copyright := replace . "{{ YEAR }}" (now.Format "2006") }}
-        ,"copyrightYear": "{{ index (findRE `^\d{4}` $copyright 1) 0 }}"
-      {{ end }}
-    }
-  </script>
-{{ else if .IsPage }}
-  {{- $author := "" -}}
-  {{- with or (.Params.author) (.Site.Params.author) -}}
-    {{- if reflect.IsMap . -}}
-      {{- with .name -}}
-        {{- $author = . -}}
-      {{- end -}}
-    {{- else -}}
-      {{- $author = . -}}
+{{- /* Serialize data as JSON instead of interpolating strings into JSON. */ -}}
+{{- $schema := dict -}}
+{{- if .IsHome -}}
+  {{- $schema = dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "url" .Site.BaseURL "description" (trim .Site.Params.description " \n\r\t") "inLanguage" (.Site.Language.Locale | default "pt-BR") -}}
+{{- else if .IsPage -}}
+  {{- $author := or .Params.author .Site.Params.author -}}
+  {{- if reflect.IsMap $author -}}
+    {{- $author = $author.name -}}
+  {{- end -}}
+  {{- $description := or .Description (.Summary | plainify) -}}
+  {{- $kind := "WebPage" -}}
+  {{- if eq .Section "posts" -}}
+    {{- $kind = "BlogPosting" -}}
+  {{- end -}}
+  {{- $schema = dict
+    "@context" "https://schema.org"
+    "@type" $kind
+    "name" .Title
+    "description" (trim $description " \n\r\t")
+    "inLanguage" (.Site.Language.Locale | default "pt-BR")
+    "url" .Permalink
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+  -}}
+  {{- with $author -}}
+    {{- $schema = merge $schema (dict "author" (dict "@type" "Person" "name" .)) -}}
+  {{- end -}}
+  {{- if eq $kind "BlogPosting" -}}
+    {{- $schema = merge $schema (dict "headline" .Title "articleSection" .Section "wordCount" .WordCount "isFamilyFriendly" true) -}}
+    {{- if not .PublishDate.IsZero -}}
+      {{- $schema = merge $schema (dict "datePublished" (.PublishDate.Format "2006-01-02T15:04:05Z07:00")) -}}
+    {{- end -}}
+    {{- if not .Lastmod.IsZero -}}
+      {{- $schema = merge $schema (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) -}}
+    {{- end -}}
+    {{- with .Params.categories -}}
+      {{- $schema = merge $schema (dict "genre" .) -}}
+    {{- end -}}
+    {{- with .Params.tags -}}
+      {{- $schema = merge $schema (dict "keywords" .) -}}
+    {{- end -}}
+    {{- $images := slice -}}
+    {{- range or .Params.images .Site.Params.images -}}
+      {{- $images = $images | append (. | absURL) -}}
+    {{- end -}}
+    {{- with $images -}}
+      {{- $schema = merge $schema (dict "image" .) -}}
     {{- end -}}
   {{- end -}}
-  {{ $favicon := .Site.Params.favicon | absURL }}
-  <script type="application/ld+json">
-    {
-        "@context": "http://schema.org",
-        "@type": "BlogPosting",
-        "articleSection": "{{ .Section }}",
-        "name": "{{ .Title | safeJS }}",
-        "headline": "{{ .Title | safeJS }}",
-        "alternativeHeadline": "{{ .Params.lead }}",
-        "description": "{{ if .Description }}
-      {{ .Description | safeJS }}
-
-
-    {{ else }}
-      {{ if .IsPage }}
-        {{ .Summary }}
-
-
-      {{ end }}
-
-
-    {{ end }}",
-        "license": "{{ .Site.Params.license}}",
-        {{ with .Site.Params.copyright }}
-          {{ $copyright := replace . "{{ YEAR }}" (now.Format "2006") }}
-          "copyrightYear": "{{ index (findRE `^\d{4}` $copyright 1) 0 }}",
-        {{ end }}
-        "inLanguage": {{ .Site.Language.Locale | default "en-us" }},
-        "isFamilyFriendly": "true",
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": "{{ .Permalink }}"
-        },
-        "author" : {
-            "@type": "Person",
-            "name": "{{ $author }}"
-        },
-        "creator" : {
-            "@type": "Person",
-            "name": "{{ $author }}"
-        },
-        "accountablePerson" : {
-            "@type": "Person",
-            "name": "{{ $author }}"
-        },
-        "copyrightHolder" : {
-            "@type": "Person",
-            "name": "{{ $author }}"
-        },
-        "dateCreated": "{{ .Date.Format "2006-01-02T15:04:05.00Z" | safeHTML }}",
-        "datePublished": "{{ .PublishDate.Format "2006-01-02T15:04:05.00Z" | safeHTML }}",
-        "dateModified": "{{ .Lastmod.Format "2006-01-02T15:04:05.00Z" | safeHTML }}",
-        "publisher":{
-            "@type":"Organization",
-            "name": {{ $author }},
-            "url": {{ .Site.BaseURL }},
-            "logo": {
-                "@type": "ImageObject",
-                "url": "{{ (printf "%s%s" $favicon "favicon-32x32.png") }}",
-                "width":"32",
-                "height":"32"
-            }
-        },
-        "image": {{ if .Params.images }}
-      [{{ range $i, $e := .Params.images }}
-        {{ if $i }}
-          ,
-
-        {{ end }}
-        {{ $e | absURL }}
-
-
-      {{ end }}
-      ]
-
-    {{ else }}
-      [{{ range $i, $e := .Site.Params.images }}
-        {{ if $i }}
-          ,
-
-        {{ end }}
-        {{ $e | absURL }}
-
-
-      {{ end }}
-      ]
-
-    {{ end }},
-        "url" : "{{ .Permalink }}",
-        "wordCount" : "{{ .WordCount }}",
-        "genre" : [ {{ range $index, $tag := .Params.categories }}
-      {{ if $index }}
-        ,
-
-      {{ end }}
-      "{{ $tag }}"
-
-    {{ end }}],
-        "keywords" : [ {{ range $index, $keyword := .Params.tags }}
-      {{ if $index }}
-        ,
-
-      {{ end }}
-      "{{ $keyword }}"
-
-    {{ end }}]
-    }
-  </script>
-{{ end }}
+{{- end -}}
+{{- with $schema }}
+  <script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
+{{- end }}

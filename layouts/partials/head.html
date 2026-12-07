@@ -150,7 +150,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="{{ .Site.Params.favicon | relURL }}favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="{{ .Site.Params.favicon | relURL }}favicon-16x16.png" />
 
-  <link rel="canonical" href="{{ .Permalink }}" />
+  {{- $canonical := .Permalink -}}
+  {{- if .IsHome -}}
+    {{- /* Match the pinned Anatole home template's pagination collection. */ -}}
+    {{- $pager := .Paginate (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) -}}
+    {{- $canonical = $pager.URL | absURL -}}
+  {{- end }}
+  <link rel="canonical" href="{{ $canonical }}" />
   <!-- License -->
   {{- with .Site.Params.license -}}
     <link rel="license" href="{{ . }}" />
