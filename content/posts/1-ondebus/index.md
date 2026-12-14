@@ -1,9 +1,9 @@
 ---
 title: "OndeBus — Entre ônibus, mapas e código"
 slug: ondebus
-date: 2024-04-20
+date: 2026-12-14
 description: "A história do UdiBus e do OndeBus, cinco versões de um projeto independente de transporte público que começou em Uberlândia, em 2012, e virou meu laboratório de desenvolvimento e geoprocessamento."
-draft: true
+draft: false
 images: ["05-design-responsivo.png"]
 thumbnail: "posts/ondebus/05-design-responsivo.png"
 cover:
