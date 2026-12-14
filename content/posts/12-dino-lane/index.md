@@ -81,7 +81,11 @@ E claro, como todo ranking, ele também serve para passar raiva quando você mor
 
 ## Jogue
 
-O jogo está disponível aqui: [Dino Lane](https://dino.hewerthomn.com.br/game)
+O Dino Lane também está disponível no **itch.io**, gratuitamente e com recorde pessoal. Clique no card abaixo para acessar o jogo no navegador.
+
+<iframe frameborder="0" src="https://itch.io/embed/5610715?bg_color=f7f7f7&amp;fg_color=333333&amp;link_color=444444&amp;border_color=b1b1b1" width="552" height="167" style="max-width: 100%; border: 0;" title="Dino Lane no itch.io" loading="lazy"><a href="https://hewerthomn.itch.io/dino-lane">Dino Lane by Éverton Inocêncio</a></iframe>
+
+[Acesse o Dino Lane no itch.io](https://hewerthomn.itch.io/dino-lane) ou [jogue a edição oficial com ranking global](https://dino.hewerthomn.com.br/game).
 
 No fim, Dino Lane é isso: uma pequena homenagem ao dinossauro do Chrome, mas visto por outro ângulo.
 
