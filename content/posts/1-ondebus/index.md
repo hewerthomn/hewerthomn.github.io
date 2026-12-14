@@ -5,6 +5,7 @@ date: 2024-04-20
 description: "A história do UdiBus e do OndeBus, cinco versões de um projeto independente de transporte público que começou em Uberlândia, em 2012, e virou meu laboratório de desenvolvimento e geoprocessamento."
 draft: true
 images: ["05-design-responsivo.png"]
+thumbnail: "posts/ondebus/05-design-responsivo.png"
 cover:
   image: "05-design-responsivo.png"
   alt: "UdiBus em um computador, tablet e smartphone em 2012"
