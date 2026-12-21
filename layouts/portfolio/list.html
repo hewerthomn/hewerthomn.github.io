@@ -5,8 +5,10 @@
 <section>
   <h2 id="{{ delimit (split .title " ") "" | lower }}">{{ .title }}</h2>
   {{ range .portfolioitem }}
+  {{ $projectName := .name }}
+  {{ $dimensions := dict "getlonlat.png" (slice 1912 1242) "laravel-error-tracker.png" (slice 2732 2048) "snake-duino-3.jpg" (slice 2048 1515) "jquery-consultar-cep.png" (slice 881 412) "lero-lero.png" (slice 777 540) "dino-lane.png" (slice 3442 1620) "wario-land-unity.png" (slice 3584 2324) }}
   <article class="portfolio">
-    {{ with .image }}<img class="portfolio__image" src="{{ . | relURL }}" alt="{{ $.Title }}" loading="lazy">{{ end }}
+    {{ with .image }}<img class="portfolio__image" src="{{ . | relURL }}" alt="{{ $projectName }}" loading="lazy"{{ with index $dimensions (path.Base .) }} width="{{ index . 0 }}" height="{{ index . 1 }}"{{ end }}>{{ end }}
     <div>
       <h3>{{ .name }}</h3>
       <p>{{ .description | markdownify }}</p>
@@ -16,7 +18,7 @@
       {{ with .end }}<p>Fim: {{ . }}</p>{{ end }}
       {{ with .authors }}<p>{{ delimit . ", " }}</p>{{ end }}
       {{ if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .linktext | default "Visitar projeto" }}</a>{{ end }}
-      <ul class="tags">{{ range .tags }}<li>{{ . }}</li>{{ end }}</ul>
+      <ul class="tags portfolio-tags">{{ range .tags }}<li>{{ . }}</li>{{ end }}</ul>
     </div>
   </article>
   {{ end }}

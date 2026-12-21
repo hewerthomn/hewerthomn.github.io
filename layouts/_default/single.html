@@ -2,7 +2,10 @@
 <div class="post">
   {{ if eq .Section "posts" }}
     {{ partial "post/thumbnail.html" . }}
-    {{ partial "post/info.html" . }}
+    {{ partial "post/info.html" (dict "page" . "listing" false) }}
+    {{ if and (not .Params.hideToc) (not .Site.Params.hideToc) (in .TableOfContents "href=") }}
+      <details class="mobile-toc"><summary>{{ i18n "article_contents" }}</summary>{{ replace .TableOfContents `id="TableOfContents"` `class="mobile-toc-nav"` | safeHTML }}</details>
+    {{ end }}
   {{ else }}
     <h1 class="post-title">{{ .Title }}</h1>
   {{ end }}
@@ -18,7 +21,7 @@
 </div>
 {{ end }}
 {{ define "sidebar" }}
-  {{ if and (eq .Section "posts") (not .Params.hideToc) (not .Site.Params.hideToc) }}
+  {{ if and (eq .Section "posts") (not .Params.hideToc) (not .Site.Params.hideToc) (in .TableOfContents "href=") }}
     {{ partial "table_of_contents.html" . }}
   {{ end }}
 {{ end }}
