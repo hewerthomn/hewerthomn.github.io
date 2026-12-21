@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{ $content := .Content }}
 <div class="post">
   {{ if eq .Section "posts" }}
     {{ partial "post/thumbnail.html" . }}
@@ -9,7 +10,10 @@
   {{ else }}
     <h1 class="post-title">{{ .Title }}</h1>
   {{ end }}
-  {{ .Content }}
+  {{ $content }}
+  {{ if and (eq .Section "posts") (.Store.Get "hasMermaid") }}
+    <script src="{{ "js/mermaid.js" | relURL }}" defer></script>
+  {{ end }}
   {{ if .Params.contact }}{{ partial "contact.html" . }}{{ end }}
   {{ if eq .Section "posts" }}
     {{ partial "post/navigation.html" . }}

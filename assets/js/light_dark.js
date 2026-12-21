@@ -39,4 +39,5 @@ btn.addEventListener("click", function () {
     }
     btn.setAttribute("aria-pressed", String(theme === "dark"));
     localStorage.setItem("theme", theme);
+    window.dispatchEvent(new CustomEvent("site-theme-change", { detail: { theme } }));
 });
