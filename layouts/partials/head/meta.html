@@ -1,0 +1,16 @@
+{{- $canonical := .Permalink -}}
+{{- if .IsHome -}}
+  {{- $pager := .Paginate (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) -}}
+  {{- $canonical = $pager.URL | absURL -}}
+{{- end -}}
+<title>{{ .Title }} | {{ .Site.Params.author }}</title>
+{{ hugo.Generator }}
+<meta name="author" content="{{ .Site.Params.author }}">
+<meta name="description" content="{{ or .Description (.Summary | plainify | truncate 160) (.Site.Params.description | plainify) }}">
+<link rel="canonical" href="{{ $canonical }}">
+{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
+{{ end }}
+{{ template "_internal/twitter_cards.html" . }}
+{{ template "_internal/opengraph.html" . }}
+{{ partial "schema.html" . }}

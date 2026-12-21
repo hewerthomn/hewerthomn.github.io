@@ -24,12 +24,6 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
-      # Dart Sass necessário para toCSS / SCSS do tema
-      - name: Setup Dart Sass
-        uses: dw-labs-org/dart-sass-gha@v1
-        with:
-          version: "1.97.1"
-
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
@@ -45,8 +39,19 @@ jobs:
       - name: Validate SEO output
         run: python3 scripts/validate_seo.py dist
 
+      - name: Validate migration regressions
+        run: python3 scripts/validate_migration.py dist
+
+      - name: Upload preview (PR only)
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: poison-preview
+          path: dist/
+          retention-days: 7
+
       - name: Deploy
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

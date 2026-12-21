@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{ $pager := .Paginate (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) }}
+{{ if eq $pager.PageNumber 1 }}<div class="home-intro">{{ .Content }}</div>{{ end }}
+<div class="posts">
+  {{ range $pager.Pages }}
+  <article class="post">
+    {{ partial "post/thumbnail.html" . }}
+    {{ partial "post/info.html" . }}
+    {{ .Summary }}
+    {{ if .Truncated }}<p class="read-more-link"><a href="{{ .RelPermalink }}">{{ i18n "read_more" }}</a></p>{{ end }}
+  </article>
+  {{ end }}
+</div>
+{{ if gt $pager.TotalPages 1 }}
+<nav id="page-nav" aria-label="Paginação">
+  {{ if $pager.HasPrev }}<a href="{{ $pager.Prev.URL }}" rel="prev">« Anterior</a>{{ end }}
+  {{ range $pager.Pagers }}{{ if eq . $pager }}<span aria-current="page">{{ .PageNumber }}</span>{{ else }}<a href="{{ .URL }}">{{ .PageNumber }}</a>{{ end }}{{ end }}
+  {{ if $pager.HasNext }}<a href="{{ $pager.Next.URL }}" rel="next">Próxima »</a>{{ end }}
+</nav>
+{{ end }}
+{{ end }}

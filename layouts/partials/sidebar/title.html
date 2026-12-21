@@ -1,0 +1,5 @@
+<div class="sidebar-about">
+  <a href="{{ .Site.Home.RelPermalink }}"><img class="brand-photo" src="{{ .Site.Params.profilePicture | relURL }}" alt="Foto de {{ .Site.Params.author }}"></a>
+  <p class="brand"><a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Params.brand }}</a></p>
+  <p class="lead">{{ .Site.Params.description | markdownify }}</p>
+</div>

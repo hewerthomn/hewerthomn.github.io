@@ -39,8 +39,27 @@
       {{- $schema = merge $schema (dict "keywords" .) -}}
     {{- end -}}
     {{- $images := slice -}}
-    {{- range or .Params.images .Site.Params.images -}}
-      {{- $images = $images | append (. | absURL) -}}
+    {{- $page := . -}}
+    {{- range .Params.images -}}
+      {{- with $page.Resources.GetMatch . -}}
+        {{- $images = $images | append .Permalink -}}
+      {{- else -}}
+        {{- $images = $images | append (. | absURL) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if not $images -}}
+      {{- with .Params.cover -}}
+        {{- if reflect.IsMap . -}}
+          {{- with .image -}}
+            {{- with $page.Resources.GetMatch . -}}
+              {{- $images = $images | append .Permalink -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if not $images -}}
+      {{- range .Site.Params.images -}}{{- $images = $images | append (. | absURL) -}}{{- end -}}
     {{- end -}}
     {{- with $images -}}
       {{- $schema = merge $schema (dict "image" .) -}}
