@@ -1,69 +1,111 @@
 portfolioitems:
-  # portfolio category
-  - title: Apps
+  - title: Featured projects
     portfolioitem:
-      - name: getLonLat
-        image: '/images/portfolio/getlonlat.png'
-        link: https://getlonlat.com/
-        linktext: 'Visit project website'
-        description: 'getLonLat is a web app that helps you get coordinates on a map. Search for an address or click the map to obtain coordinates in different formats.'
-        tags:
-          - geo
-          - tool
-          - vuejs
-  # portfolio category
-  - title: Code projects
-    portfolioitem:
-      - name: Laravel Error Tracker
-        image: '/images/portfolio/laravel-error-tracker.png'
-        link: https://laravel-error-tracker.pages.dev/
-        linktext: 'Visit project website'
-        description: 'Laravel Error Tracker is a package for monitoring errors in Laravel applications, with a dashboard, detailed events, user feedback, and tools for investigating regressions.'
-        tags:
-          - laravel
-          - package
-          - error tracking
-      - name: Snake Duino III
-        image: '/images/portfolio/snake-duino-3.jpg'
-        link: https://github.com/hewerthomn/snake-duino-III
-        linktext: 'Visit source repository'
-        description: 'Inspired by the classic mobile Snake game, built with an Arduino Uno, a Nokia 5110 LCD display, and a Nintendo 64 controller.'
-        tags:
-          - arduino
-          - game
-      - name: jQuery Consultar CEP
-        image: '/images/portfolio/jquery-consultar-cep.png'
-        link: https://github.com/hewerthomn/jquery-consultar-cep
-        linktext: 'Visit source repository'
-        description: 'A jQuery plugin for filling in form fields from Brazilian postal codes (CEP).'
-        tags:
-          - arduino
-          - game
-      - name: Lero-Lero
-        image: '/images/portfolio/lero-lero.png'
-        link: https://chromewebstore.google.com/detail/adicionar-lero-lero/mbgddfahdjkafkbokdlpkjckidbcgnfk
-        linktext: 'Visit Chrome Web Store'
-        description: 'A Chrome extension that generates random text to fill form fields.'
+      - name: Paste Append
+        status: "Local testing preview"
+        description: "A Chrome extension that appends clipboard text to the end of the current ChatGPT draft without sending the message."
+        repo: paste-append
+        repolinktext: "View source on GitHub"
         tags:
           - extension
-          - chrome
-  # portfolio category
-  - title: Games
+          - TypeScript
+          - Vue 3
+      - name: Panorama da Educação
+        status: "Open-source project"
+        description: "A tool for exploring data about Brazilian school infrastructure and official Ideb results through maps, comparisons, and historical series."
+        repo: panorama-educacao
+        repolinktext: "View source on GitHub"
+        tags:
+          - Python
+          - open data
+          - education
+          - maps
+      - name: Laravel Error Tracker
+        status: "Laravel package"
+        image: "/images/portfolio/laravel-error-tracker.png"
+        description: "A package for tracking errors in Laravel applications, with a dashboard, detailed events, user feedback, and tools for investigating regressions."
+        link: "https://laravel-error-tracker.pages.dev/"
+        linktext: "Open demo"
+        repo: laravel-error-tracker
+        repolinktext: "View source on GitHub"
+        tags:
+          - Laravel
+          - package
+          - observability
+      - name: getLonLat
+        status: "Web application"
+        image: "/images/portfolio/getlonlat.png"
+        description: "An application for getting coordinates from an address or a selected point on a map in several formats."
+        link: "https://getlonlat.com/"
+        linktext: "Open application"
+        tags:
+          - geospatial
+          - maps
+          - Vue.js
+      - name: GeoPackage Replacer
+        status: "QGIS plugin"
+        description: "A plugin for replacing GeoPackages used in a QGIS project, with a layer preview, validation, operation logs, and backups."
+        link: "https://plugins.qgis.org/plugins/geopackage_replacer/"
+        linktext: "View QGIS plugin listing"
+        repo: geopackage-replacer-qgis-plugin
+        repolinktext: "View source on GitHub"
+        tags:
+          - QGIS
+          - Python
+          - GeoPackage
+  - title: Extensions and games
     portfolioitem:
+      - name: Lero-Lero
+        status: "Published extension"
+        image: "/images/portfolio/lero-lero.png"
+        description: "A Chrome extension that generates random text for filling out form fields during testing."
+        link: "https://chromewebstore.google.com/detail/adicionar-lero-lero/mbgddfahdjkafkbokdlpkjckidbcgnfk"
+        linktext: "Open in Chrome Web Store"
+        repo: lero-lero
+        repolinktext: "View source on GitHub"
+        tags:
+          - extension
+          - Chrome
+          - forms
       - name: Dino Lane
-        image: '/images/portfolio/dino-lane.png'
-        link: https://dino.hewerthomn.com.br/
-        linktext: 'Visit project website'
-        description: 'Dino Lane is an endless runner made in Godot, inspired by Chrome''s classic dinosaur game, with a lane-based perspective, obstacles, and a global leaderboard.'
+        status: "Game"
+        image: "/images/portfolio/dino-lane.png"
+        description: "A Godot endless runner inspired by Chrome's dinosaur game, featuring lanes, obstacles, and a global leaderboard."
+        link: "https://dino.hewerthomn.com.br/"
+        linktext: "Play Dino Lane"
         tags:
-          - godot
+          - Godot
           - game
-          - pixel-art
+          - pixel art
+  - title: Experiments and earlier projects
+    portfolioitem:
+      - name: Snake Duino III
+        status: "Hardware project"
+        image: "/images/portfolio/snake-duino-3.jpg"
+        description: "A Snake game inspired by classic mobile phones, built with an Arduino Uno, Nokia 5110 display, and Nintendo 64 controller."
+        repo: snake-duino-III
+        repolinktext: "View source on GitHub"
+        tags:
+          - Arduino
+          - electronics
+          - game
       - name: Wario Land with Unity
-        image: /images/portfolio/wario-land-unity.png
-        link: https://github.com/hewerthomn/wario-land-3-unity
-        linktext: 'Visit source repository'
-        description: 'A Unity 3D learning project that attempts to recreate the first level of Wario Land 3 for Game Boy Color. There is even a "playable" version :joy: https://hewerthomn.com.br/wario-land-3-unity/'
+        status: "Experiment"
+        image: "/images/portfolio/wario-land-unity.png"
+        description: "A Unity 3D learning experiment recreating part of Wario Land 3 for Game Boy Color."
+        repo: wario-land-3-unity
+        repolinktext: "View source on GitHub"
         tags:
-          - unity
+          - Unity
           - game
+          - learning
+      - name: jQuery Consultar CEP
+        status: "Earlier project"
+        image: "/images/portfolio/jquery-consultar-cep.png"
+        description: "A jQuery plugin for filling in address form fields from a Brazilian postal code (CEP)."
+        repo: jquery-consultar-cep
+        repolinktext: "View source on GitHub"
+        tags:
+          - jQuery
+          - forms
+          - CEP

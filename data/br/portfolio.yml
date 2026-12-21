@@ -1,69 +1,111 @@
 portfolioitems:
-  # portfolio category
-  - title: Apps
+  - title: Em destaque
     portfolioitem:
-      - name: getLonLat
-        image: '/images/portfolio/getlonlat.png'
-        link: https://getlonlat.com/
-        linktext: 'Visitar Site do Projeto'
-        description: 'getLonLat é um app web que te ajuda a obter coordenadas no mapa. Procure pelo endereço ou clique no mapa para obter as coordenadas em diferentes formatos.'
+      - name: Paste Append
+        status: "Prévia para testes locais"
+        description: "Extensão para Chrome que anexa o texto da área de transferência ao final do rascunho atual no ChatGPT, sem enviar a mensagem."
+        repo: paste-append
+        repolinktext: "Ver código no GitHub"
         tags:
-          - geo
-          - tool
-          - vuejs
-  # portfolio category
-  - title: Projetos de códigos
-    portfolioitem:
+          - extensão
+          - TypeScript
+          - Vue 3
+      - name: Panorama da Educação
+        status: "Projeto de código aberto"
+        description: "Ferramenta para explorar dados da infraestrutura das escolas brasileiras e acompanhar resultados oficiais do Ideb, com mapas, comparações e séries históricas."
+        repo: panorama-educacao
+        repolinktext: "Ver código no GitHub"
+        tags:
+          - Python
+          - dados abertos
+          - educação
+          - mapas
       - name: Laravel Error Tracker
-        image: '/images/portfolio/laravel-error-tracker.png'
-        link: https://laravel-error-tracker.pages.dev/
-        linktext: 'Visitar Site do Projeto'
-        description: 'Laravel Error Tracker é um package para acompanhar erros em aplicações Laravel, com dashboard, eventos detalhados, feedback de usuários e recursos para investigar regressões.'
+        status: "Pacote Laravel"
+        image: "/images/portfolio/laravel-error-tracker.png"
+        description: "Pacote para acompanhar erros em aplicações Laravel, com dashboard, eventos detalhados, feedback de usuários e recursos para investigar regressões."
+        link: "https://laravel-error-tracker.pages.dev/"
+        linktext: "Abrir demonstração"
+        repo: laravel-error-tracker
+        repolinktext: "Ver código no GitHub"
         tags:
-          - laravel
-          - package
-          - error tracking
-      - name: Snake Duino III
-        image: '/images/portfolio/snake-duino-3.jpg'
-        link: https://github.com/hewerthomn/snake-duino-III
-        linktext: 'Visitar Repositório de Código'
-        description: 'Inspirado no clássico jogo da cobrinha de celular, feito com um Arduino Uno, um display LCD Nokia 5110 e um controle de Nintendo 64'
+          - Laravel
+          - pacote
+          - observabilidade
+      - name: getLonLat
+        status: "Aplicação web"
+        image: "/images/portfolio/getlonlat.png"
+        description: "Aplicação para obter coordenadas no mapa a partir de um endereço ou de um ponto selecionado, em diferentes formatos."
+        link: "https://getlonlat.com/"
+        linktext: "Abrir aplicação"
         tags:
-          - arduino
-          - game
-      - name: jQuery Consultar CEP
-        image: '/images/portfolio/jquery-consultar-cep.png'
-        link: https://github.com/hewerthomn/jquery-consultar-cep
-        linktext: 'Visitar Repositório de Código'
-        description: 'Plugin jQuery para preencher campos de formulários a partir de CEP'
+          - geoprocessamento
+          - mapas
+          - Vue.js
+      - name: GeoPackage Replacer
+        status: "Plugin para QGIS"
+        description: "Plugin para substituir GeoPackages usados em um projeto QGIS, com prévia das camadas, validação, registro das operações e cópia de segurança."
+        link: "https://plugins.qgis.org/plugins/geopackage_replacer/"
+        linktext: "Ver no repositório de plugins do QGIS"
+        repo: geopackage-replacer-qgis-plugin
+        repolinktext: "Ver código no GitHub"
         tags:
-          - arduino
-          - game
-      - name: Lero-Lero
-        image: '/images/portfolio/lero-lero.png'
-        link: https://chromewebstore.google.com/detail/adicionar-lero-lero/mbgddfahdjkafkbokdlpkjckidbcgnfk
-        linktext: 'Visitar Chrome Web Store'
-        description: 'Extenção do Chrome para gerar texto aleatório para preencher campos de formulário'
-        tags:
-          - extension
-          - chrome
-  # portfolio category
-  - title: Jogos
+          - QGIS
+          - Python
+          - GeoPackage
+  - title: Extensões e jogos
     portfolioitem:
+      - name: Lero-Lero
+        status: "Extensão publicada"
+        image: "/images/portfolio/lero-lero.png"
+        description: "Extensão de Chrome para gerar texto aleatório e preencher campos de formulários durante testes."
+        link: "https://chromewebstore.google.com/detail/adicionar-lero-lero/mbgddfahdjkafkbokdlpkjckidbcgnfk"
+        linktext: "Abrir na Chrome Web Store"
+        repo: lero-lero
+        repolinktext: "Ver código no GitHub"
+        tags:
+          - extensão
+          - Chrome
+          - formulários
       - name: Dino Lane
-        image: '/images/portfolio/dino-lane.png'
-        link: https://dino.hewerthomn.com.br/
-        linktext: 'Visitar Site do Projeto'
-        description: 'Dino Lane é um endless runner feito em Godot, inspirado no clássico dinossauro do Chrome, mas com perspectiva em lanes, obstáculos e ranking global.'
+        status: "Jogo"
+        image: "/images/portfolio/dino-lane.png"
+        description: "Endless runner feito em Godot, inspirado no dinossauro do Chrome, com pistas, obstáculos e ranking global."
+        link: "https://dino.hewerthomn.com.br/"
+        linktext: "Jogar Dino Lane"
         tags:
-          - godot
-          - game
-          - pixel-art
+          - Godot
+          - jogo
+          - pixel art
+  - title: Experimentos e projetos anteriores
+    portfolioitem:
+      - name: Snake Duino III
+        status: "Projeto de hardware"
+        image: "/images/portfolio/snake-duino-3.jpg"
+        description: "Jogo da cobrinha inspirado nos celulares clássicos, construído com Arduino Uno, display Nokia 5110 e controle de Nintendo 64."
+        repo: snake-duino-III
+        repolinktext: "Ver código no GitHub"
+        tags:
+          - Arduino
+          - eletrônica
+          - jogo
       - name: Wario Land com Unity
-        image: /images/portfolio/wario-land-unity.png
-        link: https://github.com/hewerthomn/wario-land-3-unity
-        linktext: 'Visitar Repositório de Código'
-        description: 'Projeto com fins de aprendizado com Unity 3D que tenta criar a primeira fase do Wario Land 3 do Game Boy Color. Tem até uma versão "jogável" :joy: https://hewerthomn.com.br/wario-land-3-unity/'
+        status: "Experimento"
+        image: "/images/portfolio/wario-land-unity.png"
+        description: "Experimento de aprendizado em Unity 3D que recria parte de Wario Land 3 para Game Boy Color."
+        repo: wario-land-3-unity
+        repolinktext: "Ver código no GitHub"
         tags:
-          - unity
-          - game
+          - Unity
+          - jogo
+          - aprendizado
+      - name: jQuery Consultar CEP
+        status: "Projeto anterior"
+        image: "/images/portfolio/jquery-consultar-cep.png"
+        description: "Plugin jQuery para preencher campos de endereço a partir de um CEP brasileiro."
+        repo: jquery-consultar-cep
+        repolinktext: "Ver código no GitHub"
+        tags:
+          - jQuery
+          - formulários
+          - CEP
