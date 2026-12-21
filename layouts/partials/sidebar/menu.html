@@ -1,4 +1,4 @@
-<nav aria-label="Menu principal">
+<nav aria-label="{{ i18n "main_menu" }}">
   <ul class="sidebar-nav">
     {{ range .Site.Menus.main }}
     <li class="heading"><a href="{{ .URL }}"{{ if eq $.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a></li>

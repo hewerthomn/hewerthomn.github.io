@@ -1,0 +1,69 @@
+portfolioitems:
+  # portfolio category
+  - title: Apps
+    portfolioitem:
+      - name: getLonLat
+        image: '/images/portfolio/getlonlat.png'
+        link: https://getlonlat.com/
+        linktext: 'Visit project website'
+        description: 'getLonLat is a web app that helps you get coordinates on a map. Search for an address or click the map to obtain coordinates in different formats.'
+        tags:
+          - geo
+          - tool
+          - vuejs
+  # portfolio category
+  - title: Code projects
+    portfolioitem:
+      - name: Laravel Error Tracker
+        image: '/images/portfolio/laravel-error-tracker.png'
+        link: https://laravel-error-tracker.pages.dev/
+        linktext: 'Visit project website'
+        description: 'Laravel Error Tracker is a package for monitoring errors in Laravel applications, with a dashboard, detailed events, user feedback, and tools for investigating regressions.'
+        tags:
+          - laravel
+          - package
+          - error tracking
+      - name: Snake Duino III
+        image: '/images/portfolio/snake-duino-3.jpg'
+        link: https://github.com/hewerthomn/snake-duino-III
+        linktext: 'Visit source repository'
+        description: 'Inspired by the classic mobile Snake game, built with an Arduino Uno, a Nokia 5110 LCD display, and a Nintendo 64 controller.'
+        tags:
+          - arduino
+          - game
+      - name: jQuery Consultar CEP
+        image: '/images/portfolio/jquery-consultar-cep.png'
+        link: https://github.com/hewerthomn/jquery-consultar-cep
+        linktext: 'Visit source repository'
+        description: 'A jQuery plugin for filling in form fields from Brazilian postal codes (CEP).'
+        tags:
+          - arduino
+          - game
+      - name: Lero-Lero
+        image: '/images/portfolio/lero-lero.png'
+        link: https://chromewebstore.google.com/detail/adicionar-lero-lero/mbgddfahdjkafkbokdlpkjckidbcgnfk
+        linktext: 'Visit Chrome Web Store'
+        description: 'A Chrome extension that generates random text to fill form fields.'
+        tags:
+          - extension
+          - chrome
+  # portfolio category
+  - title: Games
+    portfolioitem:
+      - name: Dino Lane
+        image: '/images/portfolio/dino-lane.png'
+        link: https://dino.hewerthomn.com.br/
+        linktext: 'Visit project website'
+        description: 'Dino Lane is an endless runner made in Godot, inspired by Chrome''s classic dinosaur game, with a lane-based perspective, obstacles, and a global leaderboard.'
+        tags:
+          - godot
+          - game
+          - pixel-art
+      - name: Wario Land with Unity
+        image: /images/portfolio/wario-land-unity.png
+        link: https://github.com/hewerthomn/wario-land-3-unity
+        linktext: 'Visit source repository'
+        description: 'A Unity 3D learning project that attempts to recreate the first level of Wario Land 3 for Game Boy Color. There is even a "playable" version :joy: https://hewerthomn.com.br/wario-land-3-unity/'
+        tags:
+          - unity
+          - game

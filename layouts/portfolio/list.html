@@ -14,10 +14,10 @@
       <p>{{ .description | markdownify }}</p>
       {{ with .status }}<p>{{ . }}</p>{{ end }}
       {{ with .venue }}<p>{{ . }}</p>{{ end }}
-      {{ with .start }}<p>Início: {{ . }}</p>{{ end }}
-      {{ with .end }}<p>Fim: {{ . }}</p>{{ end }}
+      {{ with .start }}<p>{{ i18n "project_start" }}: {{ . }}</p>{{ end }}
+      {{ with .end }}<p>{{ i18n "project_end" }}: {{ . }}</p>{{ end }}
       {{ with .authors }}<p>{{ delimit . ", " }}</p>{{ end }}
-      {{ if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .linktext | default "Visitar projeto" }}</a>{{ end }}
+      {{ if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .linktext | default (i18n "visit_project") }}</a>{{ end }}
       <ul class="tags portfolio-tags">{{ range .tags }}<li>{{ . }}</li>{{ end }}</ul>
     </div>
   </article>

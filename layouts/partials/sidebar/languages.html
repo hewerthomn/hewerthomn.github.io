@@ -1,0 +1,21 @@
+<nav class="language-switcher" aria-label="{{ i18n "language_selector" }}">
+  {{- $page := . -}}
+  {{- $paginated := false -}}
+  {{- if .IsHome -}}{{- $paginated = gt .Paginator.PageNumber 1 -}}{{- end -}}
+  {{- range hugo.Sites -}}
+    {{- $lang := .Language.Name -}}
+    {{- $label := cond (eq $lang "br") "PT" "EN" -}}
+    {{- $target := .Home -}}
+    {{- $exact := false -}}
+    {{- if not $paginated -}}
+      {{- range $page.AllTranslations -}}
+        {{- if eq .Language.Name $lang -}}{{- $target = . -}}{{- $exact = true -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if eq $page.Language.Name $lang }}
+      <span lang="{{ .Language.Locale }}" aria-current="true" title="{{ .Language.Label }}">{{ $label }}</span>
+    {{- else }}
+      <a lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}" href="{{ $target.RelPermalink }}" aria-label="{{ .Language.Label }}{{ if not $exact }} — {{ i18n "language_home" }}{{ end }}" title="{{ .Language.Label }}{{ if not $exact }} — {{ i18n "language_home" }}{{ end }}">{{ $label }}</a>
+    {{- end -}}
+  {{- end }}
+</nav>

@@ -32,7 +32,7 @@
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ if and .IsSection (eq .Section "posts") }}{{ i18n "blog_title" }}{{ else }}{{ .Title }}{{ end }} · {{ .Site.Title }}{{ end }}</title>
     <link>{{ .Permalink }}</link>
     <description>{{ i18n "rss_description" }} · {{ .Site.Title }}</description>
     <generator>Hugo -- gohugo.io</generator>{{ with .Site.Language.Locale }}

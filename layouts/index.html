@@ -13,10 +13,10 @@
   {{ end }}
 </div>
 {{ if gt $pager.TotalPages 1 }}
-<nav id="page-nav" aria-label="Paginação">
-  {{ if $pager.HasPrev }}<a href="{{ $pager.Prev.URL }}" rel="prev">« Anterior</a>{{ end }}
+<nav id="page-nav" aria-label="{{ i18n "pagination" }}">
+  {{ if $pager.HasPrev }}<a href="{{ $pager.Prev.URL }}" rel="prev">« {{ i18n "previous_post" }}</a>{{ end }}
   {{ range $pager.Pagers }}{{ if eq . $pager }}<span aria-current="page">{{ .PageNumber }}</span>{{ else }}<a href="{{ .URL }}">{{ .PageNumber }}</a>{{ end }}{{ end }}
-  {{ if $pager.HasNext }}<a href="{{ $pager.Next.URL }}" rel="next">Próxima »</a>{{ end }}
+  {{ if $pager.HasNext }}<a href="{{ $pager.Next.URL }}" rel="next">{{ i18n "next_post" }} »</a>{{ end }}
 </nav>
 {{ end }}
 {{ end }}

@@ -1,0 +1,10 @@
+{{- $include := true -}}
+{{- if .IsHome -}}{{- $include = eq .Paginator.PageNumber 1 -}}{{- end -}}
+{{- if and $include .IsTranslated -}}
+  {{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+    {{- if eq .Language.Name "br" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+    {{- end -}}
+  {{- end -}}
+{{- end }}

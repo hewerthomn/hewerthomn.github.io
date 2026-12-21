@@ -1,7 +1,7 @@
 {{- /* Serialize data as JSON instead of interpolating strings into JSON. */ -}}
 {{- $schema := dict -}}
 {{- if .IsHome -}}
-  {{- $schema = dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "url" .Site.BaseURL "description" (trim .Site.Params.description " \n\r\t") "inLanguage" (.Site.Language.Locale | default "pt-BR") -}}
+  {{- $schema = dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "url" .Site.Home.Permalink "description" (trim .Site.Params.description " \n\r\t") "inLanguage" (.Site.Language.Locale | default "pt-BR") -}}
 {{- else if .IsPage -}}
   {{- $author := or .Params.author .Site.Params.author -}}
   {{- if reflect.IsMap $author -}}
@@ -73,7 +73,8 @@
 {{- if .IsHome }}
   {{- $profiles := slice -}}
   {{- range .Site.Params.socialIcons -}}{{- $profiles = $profiles | append .url -}}{{- end -}}
-  {{- $person := dict "@context" "https://schema.org" "@type" "Person" "@id" (printf "%s#author" .Site.Home.Permalink) "name" .Site.Params.author "url" .Site.Home.Permalink "sameAs" $profiles "image" (.Site.Params.profilePicture | absURL) -}}
+  {{- $primary := (index hugo.Sites 0).Home.Permalink -}}
+  {{- $person := dict "@context" "https://schema.org" "@type" "Person" "@id" (printf "%s#author" $primary) "name" .Site.Params.author "url" $primary "sameAs" $profiles "image" (.Site.Params.profilePicture | absURL) -}}
   <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
 {{- else if and .IsPage (eq .Section "posts") }}
   {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" .Site.Home.Title "item" .Site.Home.Permalink) (dict "@type" "ListItem" "position" 2 "name" (i18n "blog_title") "item" (.CurrentSection.Permalink)) (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) -}}

@@ -97,7 +97,7 @@ languages:
     weight: 1
     title: Éverton Inocêncio
     locale: pt-BR
-    label: BRASILEIRO
+    label: Português (Brasil)
     params:
       description: |
         Geek e escritor de software
@@ -120,29 +120,29 @@ languages:
           weight: 50
           url: /about/
 
-  # en:
-  #   weight: 2
-  #   title: My Blog
-  #   locale: en-US
-  #   label: ENGLISH
-  #   params:
-  #     description: |
-  #       Software developer
-  #       From Rondonia, Brazil
-  #   menus:
-  #     main:
-  #       - name: Home
-  #         weight: 10
-  #         url: /en/
-  #       - name: Blog
-  #         weight: 20
-  #         url: /en/posts/
-  #       - name: Portfolio
-  #         weight: 30
-  #         url: /en/portfolio/
-  #       - name: Contact
-  #         weight: 40
-  #         url: /en/contact/
-  #       - name: About
-  #         weight: 50
-  #         url: /en/about/
+  en:
+    weight: 2
+    title: Éverton Inocêncio
+    locale: en-US
+    label: English (US)
+    params:
+      description: |
+        Geek and software developer
+        From Rondônia, Brazil
+    menus:
+      main:
+        - name: Home
+          weight: 10
+          url: /en/
+        - name: Blog
+          weight: 20
+          url: /en/posts/
+        - name: Portfolio
+          weight: 30
+          url: /en/portfolio/
+        - name: Contact
+          weight: 40
+          url: /en/contact/
+        - name: About
+          weight: 50
+          url: /en/about/
