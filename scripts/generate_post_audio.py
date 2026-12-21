@@ -42,7 +42,8 @@ def read_document(path: Path) -> tuple[str, str, str, str, bool]:
     if not match:
         raise ValueError(f"{path}: Hugo YAML front matter was not found")
 
-    front_matter, body = match.groups()
+    front_matter = match.group(1)
+    body = raw[match.end() :]
     title_match = re.search(r"(?m)^title:\s*(.*?)\s*$", front_matter)
     title = title_match.group(1).strip().strip("\"'") if title_match else path.parent.name
     slug_match = re.search(r"(?m)^slug:\s*[\"']?([^\"'\s#]+)", front_matter)
