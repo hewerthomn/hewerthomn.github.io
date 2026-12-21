@@ -269,8 +269,8 @@ def main() -> int:
     parser.add_argument(
         "--max-chars",
         type=int,
-        default=520,
-        help="Maximum characters in each text chunk (default: 520).",
+        default=300,
+        help="Maximum characters in each text chunk (default: 300).",
     )
     parser.add_argument(
         "--bitrate",

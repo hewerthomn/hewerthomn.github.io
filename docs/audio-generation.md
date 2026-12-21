@@ -60,4 +60,4 @@ Ouça algumas faixas antes de adicioná-las ao site. Se estiverem boas, confira 
 
 Os arquivos gerados ficam versionados no repositório e entram no site no deploy normal do Hugo. O script grava apenas os MP3s em static/audio; não modifica os textos dos posts nem publica o site. Revise as faixas antes de adicioná-las.
 
-O phonemizer pode mostrar avisos de contagem de palavras, especialmente em português. Eles não interrompem a geração; o script já divide os textos em trechos curtos. Revise a reprodução quando esses avisos aparecerem.
+O phonemizer pode mostrar avisos de contagem de palavras, especialmente em português. Eles não interrompem a geração, mas o aviso Truncating len(ps) indica que o texto de um trecho passou do limite de fonemas do Kokoro e o áudio daquele trecho pode ter sido cortado. O padrão de 300 caracteres reduz esse risco. Se aparecer esse aviso, refaça a faixa afetada com um limite menor e --force, por exemplo: --slug 2-getlonlat --lang pt-BR --max-chars 250 --force.
