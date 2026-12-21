@@ -118,3 +118,9 @@ other = "Fim"
 
 [visit_project]
 other = "Visitar projeto"
+
+[search]
+other = "Buscar"
+
+[search_intro]
+other = "Encontre artigos por título, conteúdo ou tecnologia."

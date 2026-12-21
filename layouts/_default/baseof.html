@@ -14,7 +14,7 @@
   <a class="skip-link" href="#main-content">{{ i18n "skip_content" }}</a>
   <div class="wrapper">
     {{ partial "sidebar/sidebar.html" . }}
-    <main class="content container" id="main-content" tabindex="-1">
+    <main class="content container" id="main-content" tabindex="-1" data-pagefind-body>
       {{ block "main" . }}{{ end }}
       <footer class="mobile-footer">{{ partial "sidebar/copyright.html" . }}</footer>
     </main>

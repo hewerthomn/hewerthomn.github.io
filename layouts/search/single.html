@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="search-page" data-pagefind-ignore>
+  <h1>{{ i18n "search" }}</h1>
+  <p>{{ i18n "search_intro" }}</p>
+  <link href="{{ "pagefind/pagefind-component-ui.css" | relURL }}" rel="stylesheet">
+  <script src="{{ "pagefind/pagefind-component-ui.js" | relURL }}" type="module"></script>
+  <pagefind-searchbox max-results="10" show-sub-results></pagefind-searchbox>
+</section>
+{{ end }}
+{{ define "sidebar" }}{{ end }}

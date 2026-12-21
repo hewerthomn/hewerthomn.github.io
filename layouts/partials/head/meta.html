@@ -9,6 +9,7 @@
 <title>{{ $title }} | {{ .Site.Params.author }}</title>
 {{ hugo.Generator }}
 <meta name="author" content="{{ .Site.Params.author }}">
+{{ if .Params.noindex }}<meta name="robots" content="noindex,follow">{{ end }}
 <meta name="description" content="{{ or .Description (.Summary | plainify | truncate 160) (.Site.Params.description | plainify) }}">
 <link rel="canonical" href="{{ $canonical }}">
 {{ partial "head/hreflang.html" . }}

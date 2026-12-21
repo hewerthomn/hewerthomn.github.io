@@ -36,6 +36,12 @@ jobs:
       - name: Build
         run: hugo --gc --minify
 
+      - name: Build Pagefind search index
+        run: npx --yes pagefind@1.6.0 --site dist
+
+      - name: Validate Pagefind output
+        run: python3 scripts/validate_pagefind.py dist
+
       - name: Validate SEO output
         run: python3 scripts/validate_seo.py dist
 

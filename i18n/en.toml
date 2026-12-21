@@ -122,3 +122,9 @@ other = "End"
 
 [visit_project]
 other = "Visit project"
+
+[search]
+other = "Search"
+
+[search_intro]
+other = "Find posts by title, content, or technology."
