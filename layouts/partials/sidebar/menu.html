@@ -3,5 +3,6 @@
     {{ range .Site.Menus.main }}
     <li class="heading"><a href="{{ .URL }}"{{ if eq $.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
     {{ end }}
+    <li class="heading"><a href="{{ "search/" | relLangURL }}">{{ i18n "search" }}</a></li>
   </ul>
 </nav>

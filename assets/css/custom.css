@@ -67,3 +67,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .language-switcher a, .language-switcher span { display:inline-block; padding:.25rem .6rem; border:1px solid #777; border-radius:.25rem; min-width:2rem; text-align:center; }
 .language-switcher [aria-current] { background:var(--sidebar-a-color); color:var(--sidebar-bg-color); font-weight:600; }
 @media(max-width:47.999em) { .language-switcher { grid-column:2; grid-row:2; justify-content:flex-end; margin:0; } .mobile-sidebar-menu { grid-column:1; grid-row:2; } .mobile-sidebar-menu[open] { grid-column:1 / -1; grid-row:3; } }
+
+/* Pagefind search component uses site colors and remains responsive. */
+.search-page { max-width:48rem; }
+.search-page pagefind-searchbox { display:block; margin-top:1.25rem; --pagefind-ui-font: inherit; --pagefind-ui-primary: var(--link-color); --pagefind-ui-text: var(--text-color); --pagefind-ui-background: var(--bkg-color); --pagefind-ui-border: var(--table-border-color); --pagefind-ui-tag: var(--table-stripe-color); }
+.search-page pagefind-searchbox::part(input) { font:inherit; }

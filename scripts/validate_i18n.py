@@ -27,7 +27,7 @@ class Page(HTMLParser):
         return any(t == tag and all(a.get(k) == v for k, v in attrs.items()) for t, a in self.tags)
 
 
-pairs = ["", "posts/", "posts/ondebus/", "about/", "contact/", "portfolio/"]
+pairs = ["", "posts/", "posts/ondebus/", "about/", "contact/", "portfolio/", "search/"]
 for route in pairs:
     for prefix, locale, other_prefix, other_locale in [
         ("", "pt-BR", "en/", "en-US"),
@@ -73,4 +73,4 @@ for file in ("en/index.xml", "en/posts/index.xml"):
 if errors:
     print("\n".join(errors), file=sys.stderr)
     sys.exit(1)
-print("Multilingual checks passed: six page pairs, reciprocal hreflang, fallback, shared images, English RSS, contact and portfolio.")
+print("Multilingual checks passed: seven page pairs, reciprocal hreflang, fallback, shared images, English RSS, contact, portfolio and search.")
