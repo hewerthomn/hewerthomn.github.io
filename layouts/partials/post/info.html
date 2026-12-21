@@ -1,0 +1,13 @@
+<div class="info">
+  <h1 class="post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+  {{ if eq .Section "posts" }}
+  <div class="headline">
+    <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+    <span> · {{ i18n "reading_time" .ReadingTime }}</span>
+    <ul class="tags">
+      {{ range .GetTerms "categories" }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+      {{ range .GetTerms "tags" }}<li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>{{ end }}
+    </ul>
+  </div>
+  {{ end }}
+</div>

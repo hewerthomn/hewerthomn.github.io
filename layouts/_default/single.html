@@ -1,0 +1,24 @@
+{{ define "main" }}
+<div class="post">
+  {{ if eq .Section "posts" }}
+    {{ partial "post/thumbnail.html" . }}
+    {{ partial "post/info.html" . }}
+  {{ else }}
+    <h1 class="post-title">{{ .Title }}</h1>
+  {{ end }}
+  {{ .Content }}
+  {{ if .Params.contact }}{{ partial "contact.html" . }}{{ end }}
+  {{ if eq .Section "posts" }}
+    {{ partial "post/navigation.html" . }}
+    {{ if and .Site.Config.Services.Disqus.Shortname (ne .Params.disableComments true) }}
+      <h2>{{ i18n "comments" }}</h2>
+      {{ partial "post/comments.html" . }}
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}
+{{ define "sidebar" }}
+  {{ if and (eq .Section "posts") (not .Params.hideToc) (not .Site.Params.hideToc) }}
+    {{ partial "table_of_contents.html" . }}
+  {{ end }}
+{{ end }}

@@ -1,0 +1,11 @@
+<form class="contact-form" method="POST" action="{{ .Site.Params.contactFormAction }}">
+  <label for="username">{{ i18n "name" }}</label>
+  <input type="text" name="username" id="username" autocomplete="name" required>
+  <label for="email">{{ i18n "email" }}</label>
+  <input type="email" name="email" id="email" autocomplete="email" required>
+  <label for="message">{{ i18n "message" }}</label>
+  <textarea name="message" id="message" rows="6" required></textarea>
+  {{ with .Site.Params.contactFormReCaptcha }}<div class="g-recaptcha" data-sitekey="{{ . }}"></div>{{ end }}
+  <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
+  <button type="submit">{{ i18n "send" }}</button>
+</form>

@@ -1,14 +1,12 @@
 baseURL: "https://hewerthomn.com.br"
-disqusShortname: hewerthomn
-DisqusShortname: hewerthomn
 
 locale: pt-BR
 defaultContentLanguage: br
 defaultContentLanguageInSubdir: false
-enableMissingTranslationPlaceholders: true
+enableMissingTranslationPlaceholders: false
 titleCaseStyle: none
 
-theme: anatole
+theme: poison
 publishDir: dist
 # cleanDestinationDir: true
 
@@ -35,9 +33,11 @@ markup:
 params:
   title: 'Éverton Inocêncio'
   author: 'Éverton Inocêncio'
+  brand: 'Éverton Inocêncio'
+  brand_image: /images/profile.jpg
   profilePicture: images/profile.jpg
   keywords: "hewerthomn, tonton, éverton inocencio,"
-  favicon: 'favicons/'
+  favicon: '/favicons/favicon.ico'
   doNotLoadAnimations: false
   readMore: true
   fullPostContent: false
@@ -45,12 +45,11 @@ params:
   postSectionName: posts
 
   mainSections: ['posts']
-  images: ["images/site-feature-image.png"]
+  images: ["images/profile.jpg"]
 
   contactFormAction: https://formspree.io/f/mleqpjgp
   contactFormReCaptcha: 6Lf9AagpAAAAACAXnhqPvZ7l-tk6XlIFNJ7MX2pu
 
-  gtagId: G-N71B9TETZQ
 
   socialIcons:
     - title: GitHub
@@ -69,8 +68,6 @@ params:
       icon: 'fa-brands fa-vimeo'
       url: https://www.vimeo.com/hewerthomn
 
-  # Google Fonts
-  googleFonts: ["Indie+Flower", "Roboto:ital,wght@0,100;0,400;0,700;1,400"]
 
   # Google Site Verify
   #googleSiteVerify: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
@@ -86,6 +83,8 @@ params:
 
 ## Enable Disqus
 services:
+  googleAnalytics:
+    ID: G-N71B9TETZQ
   disqus:
     shortname: "hewerthomn"
 

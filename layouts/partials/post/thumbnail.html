@@ -1,0 +1,3 @@
+{{ with .Params.thumbnail }}
+  <a href="{{ $.RelPermalink }}"><img class="post-thumbnail" src="{{ . | relURL }}" alt="{{ $.Title }}" loading="lazy"></a>
+{{ end }}

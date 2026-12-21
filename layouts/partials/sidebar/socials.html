@@ -1,0 +1,6 @@
+<div class="site-socials">
+  {{ range .Site.Params.socialIcons }}
+  <a href="{{ .url }}" rel="noopener me" target="_blank">{{ .title }}</a>
+  {{ end }}
+  {{ with .Site.Home.OutputFormats.Get "RSS" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+</div>
