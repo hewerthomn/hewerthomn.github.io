@@ -1,27 +1,32 @@
 {{ define "main" }}
 <h1 class="post-title">{{ .Title }}</h1>
 {{ $data := index hugo.Data .Site.Language.Name }}
-{{ range $data.portfolio.portfolioitems }}
-<section>
-  <h2 id="{{ delimit (split .title " ") "" | lower }}">{{ .title }}</h2>
-  {{ range .portfolioitem }}
-  {{ $projectName := .name }}
-  {{ $dimensions := dict "getlonlat.png" (slice 1912 1242) "laravel-error-tracker.png" (slice 2732 2048) "snake-duino-3.jpg" (slice 2048 1515) "jquery-consultar-cep.png" (slice 881 412) "lero-lero.png" (slice 777 540) "dino-lane.png" (slice 3442 1620) "wario-land-unity.png" (slice 3584 2324) }}
-  <article class="portfolio">
-    {{ with .image }}<img class="portfolio__image" src="{{ . | relURL }}" alt="{{ $projectName }}" loading="lazy"{{ with index $dimensions (path.Base .) }} width="{{ index . 0 }}" height="{{ index . 1 }}"{{ end }}>{{ end }}
-    <div>
-      <h3>{{ .name }}</h3>
-      <p>{{ .description | markdownify }}</p>
-      {{ with .status }}<p>{{ . }}</p>{{ end }}
-      {{ with .venue }}<p>{{ . }}</p>{{ end }}
-      {{ with .start }}<p>{{ i18n "project_start" }}: {{ . }}</p>{{ end }}
-      {{ with .end }}<p>{{ i18n "project_end" }}: {{ . }}</p>{{ end }}
-      {{ with .authors }}<p>{{ delimit . ", " }}</p>{{ end }}
-      {{ if .link }}<a href="{{ .link }}" target="_blank" rel="noopener">{{ .linktext | default (i18n "visit_project") }}</a>{{ end }}
-      <ul class="tags portfolio-tags">{{ range .tags }}<li>{{ . }}</li>{{ end }}</ul>
-    </div>
-  </article>
-  {{ end }}
+{{ range $sectionIndex, $section := $data.portfolio.portfolioitems }}
+<section class="portfolio-section{{ if eq $sectionIndex 0 }} portfolio-section--featured{{ end }}" id="{{ $section.title | urlize }}">
+  <h2>{{ $section.title }}</h2>
+  <div class="portfolio-grid">
+    {{ range $section.portfolioitem }}
+    <article class="project-card"{{ with .repo }} data-github-repo="{{ . }}"{{ end }}>
+      {{ with .image }}
+        <img class="project-card__image" src="{{ . | relURL }}" alt="" loading="lazy"{{ $dimensions := dict "getlonlat.png" (slice 1912 1242) "laravel-error-tracker.png" (slice 2732 2048) "snake-duino-3.jpg" (slice 2048 1515) "jquery-consultar-cep.png" (slice 881 412) "lero-lero.png" (slice 777 540) "dino-lane.png" (slice 3442 1620) "wario-land-unity.png" (slice 3584 2324) }}{{ with index $dimensions (path.Base .) }} width="{{ index . 0 }}" height="{{ index . 1 }}"{{ end }}>
+      {{ else }}
+        <div class="project-card__placeholder" aria-hidden="true">{{ substr .name 0 2 | upper }}</div>
+      {{ end }}
+      <div class="project-card__body">
+        {{ with .status }}<p class="project-card__status">{{ . }}</p>{{ end }}
+        <h3>{{ .name }}</h3>
+        <p class="project-card__description">{{ .description | markdownify }}</p>
+        <ul class="project-card__tags">{{ range .tags }}<li>{{ . }}</li>{{ end }}</ul>
+        {{ with .repo }}<p class="project-card__github-meta" data-github-meta hidden></p>{{ end }}
+        <div class="project-card__links">
+          {{ with .link }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $.linktext | default (i18n "visit_project") }}</a>{{ end }}
+          {{ with .repo }}<a href="https://github.com/hewerthomn/{{ . }}" target="_blank" rel="noopener noreferrer">{{ $.repolinktext }}</a>{{ end }}
+        </div>
+      </div>
+    </article>
+    {{ end }}
+  </div>
 </section>
 {{ end }}
+<script src="{{ "js/portfolio-github.js" | relURL }}" defer></script>
 {{ end }}
