@@ -64,6 +64,8 @@ def markdown_to_speech(markdown: str) -> str:
     text = re.sub(r"(?s)" + re.escape(fence) + r".*?" + re.escape(fence), " ", text)
     text = re.sub(r"(?s)~~~.*?~~~", " ", text)
     text = re.sub(r"(?m)^\s*\[[^\]]+\]:\s+\S+.*$", " ", text)
+    # Markdown tables often contain long numeric/code values that phonemizers expand excessively.
+    text = "\n".join(line for line in text.splitlines() if line.count("|") < 2)
     text = re.sub(r"!\[([^\]]*)\]\([^)]+\)", r"\1", text)
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
     text = re.sub(r"\[([^\]]+)\]\[[^\]]*\]", r"\1", text)
