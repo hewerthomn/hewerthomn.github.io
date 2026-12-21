@@ -9,7 +9,7 @@
     {{ $project := . }}
     <article class="project-card">
       {{ with $project.image }}
-        <img class="project-card__image" src="{{ . | relURL }}" alt="" loading="lazy"{{ $dimensions := dict "getlonlat.png" (slice 1912 1242) "laravel-error-tracker.png" (slice 2732 2048) "snake-duino-3.jpg" (slice 2048 1515) "jquery-consultar-cep.png" (slice 881 412) "lero-lero.png" (slice 777 540) "dino-lane.png" (slice 3442 1620) "wario-land-unity.png" (slice 3584 2324) }}{{ with index $dimensions (path.Base .) }} width="{{ index . 0 }}" height="{{ index . 1 }}"{{ end }}>
+        <img class="portfolio__image" src="{{ . | relURL }}" alt="{{ $project.name }}" loading="lazy"{{ $dimensions := dict "getlonlat.png" (slice 1912 1242) "laravel-error-tracker.png" (slice 2732 2048) "snake-duino-3.jpg" (slice 2048 1515) "jquery-consultar-cep.png" (slice 881 412) "lero-lero.png" (slice 777 540) "dino-lane.png" (slice 3442 1620) "wario-land-unity.png" (slice 3584 2324) }}{{ with index $dimensions (path.Base .) }} width="{{ index . 0 }}" height="{{ index . 1 }}"{{ end }}>
       {{ else }}
         <div class="project-card__placeholder" aria-hidden="true">{{ substr $project.name 0 2 | upper }}</div>
       {{ end }}
@@ -17,7 +17,7 @@
         {{ with $project.status }}<p class="project-card__status">{{ . }}</p>{{ end }}
         <h3>{{ $project.name }}</h3>
         <p class="project-card__description">{{ $project.description | markdownify }}</p>
-        <ul class="project-card__tags">{{ range $project.tags }}<li>{{ . }}</li>{{ end }}</ul>
+        <ul class="tags portfolio-tags">{{ range $project.tags }}<li>{{ . }}</li>{{ end }}</ul>
         <div class="project-card__links">
           {{ with $project.link }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $project.linktext | default (i18n "visit_project") }}</a>{{ end }}
           {{ with $project.repo }}<a href="https://github.com/hewerthomn/{{ . }}" target="_blank" rel="noopener noreferrer">{{ $project.repolinktext }}</a>{{ end }}

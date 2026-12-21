@@ -76,14 +76,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .portfolio-section > h2 { border-bottom:1px solid var(--table-border-color); padding-bottom:.5rem; }
 .portfolio-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:1.25rem; }
 .project-card { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid var(--table-border-color); border-radius:.5rem; background:var(--bkg-color); }
-.project-card__image, .project-card__placeholder { display:block; width:100%; aspect-ratio:16/8; object-fit:cover; }
+.portfolio__image, .project-card__placeholder { display:block; width:100%; aspect-ratio:16/8; object-fit:cover; }
 .project-card__placeholder { display:grid; place-items:center; background:linear-gradient(135deg,#17689f,#55408d); color:#fff; font-size:2.5rem; font-weight:700; letter-spacing:.08em; }
 .project-card__body { display:flex; flex:1; flex-direction:column; align-items:flex-start; padding:1rem; }
 .project-card__status { margin:0 0 .4rem; color:var(--date-color); font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
 .project-card__body h3 { margin:.15rem 0 .65rem; }
 .project-card__description { flex:1; margin:.25rem 0 .75rem; }
-.project-card__tags { display:flex; flex-wrap:wrap; gap:.4rem; list-style:none; margin:0 0 1rem; padding:0; }
-.project-card__tags li { padding:.2rem .5rem; border:1px solid var(--table-border-color); border-radius:999px; background:var(--table-stripe-color); font-size:.78rem; }
+.portfolio-tags { display:flex; flex-wrap:wrap; gap:.4rem; list-style:none; margin:0 0 1rem; padding:0; }
+.portfolio-tags li { padding:.2rem .5rem; border:1px solid var(--table-border-color); border-radius:999px; background:var(--table-stripe-color); font-size:.78rem; }
 .project-card__github-meta { margin:auto 0 .75rem; color:var(--date-color); font-size:.8rem; }
 .project-card__links { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:auto; }
 .project-card__links a { display:inline-block; padding:.45rem .7rem; border:1px solid var(--table-border-color); border-radius:.25rem; text-decoration:none; font-size:.9rem; }
