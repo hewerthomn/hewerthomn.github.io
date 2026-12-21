@@ -72,3 +72,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .search-page { max-width:48rem; }
 .search-page pagefind-searchbox { display:block; margin-top:1.25rem; --pagefind-ui-font: inherit; --pagefind-ui-primary: var(--link-color); --pagefind-ui-text: var(--text-color); --pagefind-ui-background: var(--bkg-color); --pagefind-ui-border: var(--table-border-color); --pagefind-ui-tag: var(--table-stripe-color); }
 .search-page pagefind-searchbox::part(input) { font:inherit; }
+
+/* Mermaid diagrams stay readable and scroll horizontally on narrow screens. */
+.post pre.mermaid { margin:1.25rem 0; padding:1rem; overflow-x:auto; text-align:center; }
+.post pre.mermaid svg { display:block; max-width:100%; height:auto; margin-inline:auto; }
+.post pre.mermaid.mermaid-error { white-space:pre-wrap; text-align:left; }
