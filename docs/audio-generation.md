@@ -58,6 +58,6 @@ Ouça algumas faixas antes de adicioná-las ao site. Se estiverem boas, confira 
     git add static/audio
     git commit -m "Add generated blog post audio"
 
-Os arquivos gerados ficam versionados no repositório e entram no site no deploy normal do Hugo. Não execute git add antes de revisar as faixas: o script não tenta alterar nem publicar o site.
+Os arquivos gerados ficam versionados no repositório e entram no site no deploy normal do Hugo. O script grava apenas os MP3s em static/audio; não modifica os textos dos posts nem publica o site. Revise as faixas antes de adicioná-las.
 
 O phonemizer pode mostrar avisos de contagem de palavras, especialmente em português. Eles não interrompem a geração; o script já divide os textos em trechos curtos. Revise a reprodução quando esses avisos aparecerem.
