@@ -10,7 +10,7 @@ estandes de empresas de tecnologia e, a melhor parte, competições de robótica
 &lt;p&gt;Na primeira edição, me inscrevi para participar na competição de Robô seguidor de linha.
 Nessa competição que tinha três etapas, o robô deveria fazer um percurso de forma automatizada
 com seus sensores de linha, fazer uma curva quando tivesse um marcador colorido e na última etapa,
-pegar uma bola e colocar em uma superfície.&lt;/p&gt;</description></item><item><title>Monitor do Gitlab</title><link>https://hewerthomn.com.br/posts/gitlab-pipeline-monitor/</link><pubDate>Sun, 07 Apr 2024 00:00:00 +0000</pubDate><guid>https://hewerthomn.com.br/posts/gitlab-pipeline-monitor/</guid><description>&lt;p&gt;Em Desenvolvimento de Software, &lt;a href="https://pt.wikipedia.org/wiki/Integra%C3%A7%C3%A3o_cont%C3%ADnua"&gt;Integração Contínua&lt;/a&gt;
+pegar uma bola e colocar em uma superfície.&lt;/p&gt;</description></item><item><title>Monitor do Gitlab</title><link>https://hewerthomn.com.br/posts/gitlab-pipeline-monitor/</link><pubDate>Sun, 07 Apr 2024 00:00:00 +0000</pubDate><guid>https://hewerthomn.com.br/posts/gitlab-pipeline-monitor/</guid><description>&lt;p&gt;Em Desenvolvimento de Software, &lt;a href="https://pt.wikipedia.org/wiki/Integra%C3%A7%C3%A3o_cont%C3%ADnua" target="_blank"&gt;Integração Contínua&lt;/a&gt;
 é uma forma de executar tarefas sobre as alterações submetidas a um repositório de código.
 Nessas tarefas pode-se executar variados tipos de testes, ferramentas de análise estática de código,
 como verificação de sintaxe, estilos e também podendo executar tarefas para atualizar a aplicação para uma nova versão de forma automatizada.&lt;/p&gt;
