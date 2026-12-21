@@ -128,3 +128,9 @@ other = "Search"
 
 [search_intro]
 other = "Find posts by title, content, or technology."
+
+[listen_to_post]
+other = "Listen to this article"
+
+[audio_unsupported]
+other = "Your browser does not support the audio player."

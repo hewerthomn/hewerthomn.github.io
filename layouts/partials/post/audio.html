@@ -1,0 +1,20 @@
+{{- $page := . -}}
+{{- $language := "" -}}
+{{- if eq $page.Lang "br" -}}
+  {{- $language = "pt-BR" -}}
+{{- else if eq $page.Lang "en" -}}
+  {{- $language = "en-US" -}}
+{{- end -}}
+{{- with $page.File -}}
+  {{- $bundle := path.Base .Dir -}}
+  {{- $audioPath := printf "audio/posts/%s/%s.mp3" $bundle $language -}}
+  {{- if and $language (fileExists (printf "static/%s" $audioPath)) -}}
+<section class="post-audio" aria-labelledby="post-audio-title">
+  <h2 id="post-audio-title">{{ i18n "listen_to_post" }}</h2>
+  <audio controls preload="none" aria-label="{{ i18n "listen_to_post" }}">
+    <source src="{{ $audioPath | relURL }}" type="audio/mpeg">
+    {{ i18n "audio_unsupported" }}
+  </audio>
+</section>
+  {{- end -}}
+{{- end -}}
