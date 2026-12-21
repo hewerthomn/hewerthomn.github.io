@@ -4,6 +4,7 @@
   {{ if eq .Section "posts" }}
     {{ partial "post/thumbnail.html" . }}
     {{ partial "post/info.html" (dict "page" . "listing" false) }}
+    {{ partial "post/audio.html" . }}
     {{ if and (not .Params.hideToc) (not .Site.Params.hideToc) (in .TableOfContents "href=") }}
       <details class="mobile-toc"><summary>{{ i18n "article_contents" }}</summary>{{ replace .TableOfContents `id="TableOfContents"` `class="mobile-toc-nav"` | safeHTML }}</details>
     {{ end }}

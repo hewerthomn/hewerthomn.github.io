@@ -124,3 +124,9 @@ other = "Buscar"
 
 [search_intro]
 other = "Encontre artigos por título, conteúdo ou tecnologia."
+
+[listen_to_post]
+other = "Ouvir este artigo"
+
+[audio_unsupported]
+other = "Seu navegador não oferece suporte ao player de áudio."
