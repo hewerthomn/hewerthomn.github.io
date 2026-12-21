@@ -46,3 +46,42 @@ other = "Atualizar"
 
 [series_posts]
 other = "Postagens nesta série"
+
+[skip_content]
+other = "Pular para o conteúdo"
+
+[site_menu]
+other = "Menu"
+
+[toggle_theme]
+other = "Modo escuro"
+
+[contact_captcha]
+other = "A verificação anti-spam pode ser solicitada pelo Formspree após o envio."
+
+[latest_posts]
+other = "Últimas postagens"
+
+[article_contents]
+other = "Neste artigo"
+
+[development]
+other = "Desenvolvimento"
+
+[previous_post]
+other = "Anterior"
+
+[next_post]
+other = "Próximo"
+
+[series_intro]
+other = "Este artigo faz parte da série"
+
+[blog_title]
+other = "Blog"
+
+[page_label]
+other = "Página"
+
+[rss_description]
+other = "Publicações recentes"

@@ -34,6 +34,8 @@ params:
   title: 'Éverton Inocêncio'
   author: 'Éverton Inocêncio'
   brand: 'Éverton Inocêncio'
+  link_color: '#17689f'
+  link_color_dark: '#75bdf1'
   brand_image: /images/profile.jpg
   profilePicture: images/profile.jpg
   keywords: "hewerthomn, tonton, éverton inocencio,"
@@ -48,7 +50,8 @@ params:
   images: ["images/profile.jpg"]
 
   contactFormAction: https://formspree.io/f/mleqpjgp
-  contactFormReCaptcha: 6Lf9AagpAAAAACAXnhqPvZ7l-tk6XlIFNJ7MX2pu
+  # Formspree hosted CAPTCHA by default. Optional public v2 site key:
+  contactFormReCaptcha: ""
 
 
   socialIcons:
@@ -92,7 +95,7 @@ languages:
 
   br:
     weight: 1
-    title: Meu Blog
+    title: Éverton Inocêncio
     locale: pt-BR
     label: BRASILEIRO
     params:

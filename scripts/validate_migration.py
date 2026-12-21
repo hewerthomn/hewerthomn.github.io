@@ -31,6 +31,11 @@ for path in root.rglob("*.html"):
     html = HTML(path)
     if any(t == "meta" and (a.get("http-equiv") or "").lower() == "refresh" for t, a in html.tags):
         continue
+    if html.has("main", id="main-content"):
+        check(html.has("a", href="#main-content", **{"class": "skip-link"}), f"{path}: skip link missing")
+        check(html.has("main", id="main-content", tabindex="-1"), f"{path}: focusable main missing")
+        check(html.has("details", **{"class": "mobile-sidebar-menu"}), f"{path}: mobile navigation missing")
+        check(html.has("button", **{"aria-pressed": "false"}), f"{path}: accessible theme control missing")
     check(html.has("html", lang="pt-BR"), f"{path}: incorrect language")
     scripts = [a.get("src", "") for t, a in html.tags if t == "script"]
     ga = [src for src in scripts if "googletagmanager.com/gtag/js" in src]
@@ -45,21 +50,31 @@ if (root / "contact/index.html").is_file():
     for name in ("username", "email", "_gotcha"):
         check(contact.has("input", name=name), f"Contact field missing: {name}")
     check(contact.has("textarea", name="message"), "Contact message field missing")
-    check(any(t == "div" and a.get("data-sitekey") for t, a in contact.tags), "reCAPTCHA missing")
+    check(not any(t == "div" and a.get("data-sitekey") for t, a in contact.tags), "Unexpected custom CAPTCHA in default build")
+    check(not any(t == "script" and "recaptcha/api.js" in a.get("src", "") for t, a in contact.tags), "Unexpected reCAPTCHA loader in hosted mode")
+    check(contact.has("input", name="_gotcha", tabindex="-1"), "Contact honeypot missing")
 
 if (root / "portfolio/index.html").is_file():
     portfolio = HTML(root / "portfolio/index.html")
+    check(portfolio.has("ul", **{"class": "tags portfolio-tags"}), "Portfolio tags missing")
+    check(all(a.get("alt") and a.get("alt") != "Portfólio" for t, a in portfolio.tags if t == "img" and a.get("class") == "portfolio__image"), "Portfolio image alt missing")
     for name in ("dino-lane.png", "getlonlat.png", "jquery-consultar-cep.png", "laravel-error-tracker.png", "lero-lero.png", "snake-duino-3.jpg", "wario-land-unity.png"):
         check(portfolio.has("img", src="/images/portfolio/" + name), f"Portfolio image missing: {name}")
 
 if (root / "index.html").is_file():
     home = HTML(root / "index.html")
+    check(sum(t == "h1" for t, a in home.tags) == 1, "Home should have one H1")
+    check(any(t == "h2" and a.get("class") == "post-title" for t, a in home.tags), "Home post headings should be H2")
     for url in ("/", "/posts/", "/portfolio/", "/contact/", "/about/", "/page/2/"):
         check(home.has("a", href=url), f"Home navigation missing {url}")
 
 for path in ("index.xml", "posts/index.xml"):
     if (root / path).is_file():
         feed = ET.parse(root / path)
+        from email.utils import parsedate_to_datetime
+        dates = [parsedate_to_datetime(node.text) for node in feed.findall("./channel/item/pubDate")]
+        last_build = feed.findtext("./channel/lastBuildDate")
+        check(bool(dates and last_build and parsedate_to_datetime(last_build) == max(dates)), f"{path}: lastBuildDate not latest item")
         links = [node.text for node in feed.findall("./channel/item/link")]
         for url in ("https://hewerthomn.com.br/posts/dino-lane/", "https://hewerthomn.com.br/posts/ondebus/"):
             check(url in links, f"{path}: missing RSS entry {url}")

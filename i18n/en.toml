@@ -50,3 +50,42 @@ other = "Update"
 
 [series_posts]
 other = "Posts in this series"
+
+[skip_content]
+other = "Skip to content"
+
+[site_menu]
+other = "Menu"
+
+[toggle_theme]
+other = "Dark mode"
+
+[contact_captcha]
+other = "Formspree may request anti-spam verification after submission."
+
+[latest_posts]
+other = "Latest posts"
+
+[article_contents]
+other = "In this article"
+
+[development]
+other = "Development"
+
+[previous_post]
+other = "Previous"
+
+[next_post]
+other = "Next"
+
+[series_intro]
+other = "This article is part of the series"
+
+[blog_title]
+other = "Blog"
+
+[page_label]
+other = "Page"
+
+[rss_description]
+other = "Recent posts"

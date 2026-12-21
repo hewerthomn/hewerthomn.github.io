@@ -1,0 +1,16 @@
+<aside class="sidebar">
+  <div class="container sidebar-sticky">
+    {{ partial "light_dark.html" . }}
+    {{ partial "sidebar/title.html" . }}
+    <div class="desktop-sidebar-menu">
+      {{ partial "sidebar/menu.html" . }}
+      {{ partial "sidebar/socials.html" . }}
+      {{ partial "sidebar/copyright.html" . }}
+    </div>
+    <details class="mobile-sidebar-menu">
+      <summary>{{ i18n "site_menu" }}</summary>
+      {{ partial "sidebar/menu.html" . }}
+      {{ partial "sidebar/socials.html" . }}
+    </details>
+  </div>
+</aside>

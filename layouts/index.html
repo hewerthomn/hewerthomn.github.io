@@ -1,11 +1,12 @@
 {{ define "main" }}
 {{ $pager := .Paginate (where .Site.RegularPages "Type" "in" .Site.Params.mainSections) }}
 {{ if eq $pager.PageNumber 1 }}<div class="home-intro">{{ .Content }}</div>{{ end }}
+<h1 class="home-heading">{{ i18n "latest_posts" }}</h1>
 <div class="posts">
   {{ range $pager.Pages }}
   <article class="post">
     {{ partial "post/thumbnail.html" . }}
-    {{ partial "post/info.html" . }}
+    {{ partial "post/info.html" (dict "page" . "listing" true) }}
     {{ .Summary }}
     {{ if .Truncated }}<p class="read-more-link"><a href="{{ .RelPermalink }}">{{ i18n "read_more" }}</a></p>{{ end }}
   </article>
