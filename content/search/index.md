@@ -5,7 +5,7 @@ description: Busca nos artigos do blog
 noindex: true
 sitemap:
   disable: true
-_build:
+build:
   list: never
   render: always
 ---
