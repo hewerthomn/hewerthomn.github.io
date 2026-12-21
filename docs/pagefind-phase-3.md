@@ -18,4 +18,4 @@ Close the PR before merging. After merge, revert the PR commit and let the regul
 
 ## Deferred
 
-Giscus, GitHub portfolio API, Ollama translation automation, and local PT/EN TTS remain for later phases.
+GitHub portfolio API, Ollama translation automation, and local PT/EN TTS remain for later phases.
