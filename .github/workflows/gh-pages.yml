@@ -42,6 +42,9 @@ jobs:
       - name: Validate migration regressions
         run: python3 scripts/validate_migration.py dist
 
+      - name: Validate multilingual output
+        run: python3 scripts/validate_i18n.py dist
+
       - name: Upload preview (PR only)
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4

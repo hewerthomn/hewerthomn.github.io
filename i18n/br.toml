@@ -85,3 +85,36 @@ other = "Página"
 
 [rss_description]
 other = "Publicações recentes"
+
+[language_selector]
+other = "Selecionar idioma"
+
+[language_home]
+other = "página inicial"
+
+[main_menu]
+other = "Menu principal"
+
+[author_photo]
+other = "Foto de"
+
+[powered_by]
+other = "Gerado com"
+
+[theme_name]
+other = "Tema"
+
+[pagination]
+other = "Paginação"
+
+[back_home]
+other = "Voltar ao início"
+
+[project_start]
+other = "Início"
+
+[project_end]
+other = "Fim"
+
+[visit_project]
+other = "Visitar projeto"

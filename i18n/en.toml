@@ -89,3 +89,36 @@ other = "Page"
 
 [rss_description]
 other = "Recent posts"
+
+[language_selector]
+other = "Select language"
+
+[language_home]
+other = "home page"
+
+[main_menu]
+other = "Main menu"
+
+[author_photo]
+other = "Photo of"
+
+[powered_by]
+other = "Powered by"
+
+[theme_name]
+other = "Theme"
+
+[pagination]
+other = "Pagination"
+
+[back_home]
+other = "Back to home"
+
+[project_start]
+other = "Start"
+
+[project_end]
+other = "End"
+
+[visit_project]
+other = "Visit project"

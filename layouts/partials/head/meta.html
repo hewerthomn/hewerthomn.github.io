@@ -11,6 +11,7 @@
 <meta name="author" content="{{ .Site.Params.author }}">
 <meta name="description" content="{{ or .Description (.Summary | plainify | truncate 160) (.Site.Params.description | plainify) }}">
 <link rel="canonical" href="{{ $canonical }}">
+{{ partial "head/hreflang.html" . }}
 {{ with .OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
 {{ end }}

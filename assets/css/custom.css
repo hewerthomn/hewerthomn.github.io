@@ -61,3 +61,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 }
 
 .mobile-footer { clear:both; }
+
+/* Language links remain visible with the mobile navigation closed. */
+.language-switcher { display:flex; gap:.4rem; justify-content:center; margin:.65rem 0; font-size:.85rem; color:var(--sidebar-a-color); }
+.language-switcher a, .language-switcher span { display:inline-block; padding:.25rem .6rem; border:1px solid #777; border-radius:.25rem; min-width:2rem; text-align:center; }
+.language-switcher [aria-current] { background:var(--sidebar-a-color); color:var(--sidebar-bg-color); font-weight:600; }
+@media(max-width:47.999em) { .language-switcher { grid-column:2; grid-row:2; justify-content:flex-end; margin:0; } .mobile-sidebar-menu { grid-column:1; grid-row:2; } .mobile-sidebar-menu[open] { grid-column:1 / -1; grid-row:3; } }

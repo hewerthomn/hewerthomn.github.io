@@ -36,7 +36,10 @@ for path in root.rglob("*.html"):
         check(html.has("main", id="main-content", tabindex="-1"), f"{path}: focusable main missing")
         check(html.has("details", **{"class": "mobile-sidebar-menu"}), f"{path}: mobile navigation missing")
         check(html.has("button", **{"aria-pressed": "false"}), f"{path}: accessible theme control missing")
-    check(html.has("html", lang="pt-BR"), f"{path}: incorrect language")
+    locale = "en-US" if path.relative_to(root).parts[0] == "en" else "pt-BR"
+    check(html.has("html", lang=locale), f"{path}: incorrect language")
+    if html.has("main", id="main-content"):
+        check(html.has("nav", **{"class": "language-switcher"}), f"{path}: missing language selector")
     scripts = [a.get("src", "") for t, a in html.tags if t == "script"]
     ga = [src for src in scripts if "googletagmanager.com/gtag/js" in src]
     check(len(ga) == 1 and "G-N71B9TETZQ" in ga[0], f"{path}: expected exactly one GA4 loader, got {ga}")

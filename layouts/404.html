@@ -1,4 +1,4 @@
 {{ define "main" }}
-<h1>Página não encontrada</h1>
-<p>Desculpe, esta página não existe. <a href="{{ .Site.Home.RelPermalink }}">Voltar ao início</a>.</p>
+<h1>{{ i18n "page_not_found" }}</h1>
+<p>{{ i18n "page_does_not_exist" }} <a href="{{ .Site.Home.RelPermalink }}">{{ i18n "back_home" }}</a>.</p>
 {{ end }}
