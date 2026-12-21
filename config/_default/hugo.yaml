@@ -110,7 +110,7 @@ languages:
         - name: Blog
           weight: 20
           url: /posts/
-        - name: Portfólio
+        - name: Projetos
           weight: 30
           url: /portfolio/
         - name: Contato
@@ -137,7 +137,7 @@ languages:
         - name: Blog
           weight: 20
           url: /en/posts/
-        - name: Portfolio
+        - name: Projects
           weight: 30
           url: /en/portfolio/
         - name: Contact
