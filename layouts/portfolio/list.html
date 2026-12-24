@@ -9,7 +9,7 @@
     {{ $project := . }}
     <article class="project-card">
       {{ with $project.image }}
-        <img class="portfolio__image" src="{{ . | relURL }}" alt="{{ $project.name }}" loading="lazy"{{ $dimensions := dict "getlonlat.png" (slice 1912 1242) "laravel-error-tracker.png" (slice 2732 2048) "snake-duino-3.jpg" (slice 2048 1515) "jquery-consultar-cep.png" (slice 881 412) "lero-lero.png" (slice 777 540) "dino-lane.png" (slice 3442 1620) "wario-land-unity.png" (slice 3584 2324) }}{{ with index $dimensions (path.Base .) }} width="{{ index . 0 }}" height="{{ index . 1 }}"{{ end }}>
+        <img class="portfolio__image{{ if $project.imageContain }} portfolio__image--contain{{ end }}" src="{{ . | relURL }}" alt="{{ $project.name }}" loading="lazy"{{ $dimensions := dict "getlonlat.png" (slice 1912 1242) "laravel-error-tracker.png" (slice 2732 2048) "snake-duino-3.jpg" (slice 2048 1515) "jquery-consultar-cep.png" (slice 881 412) "lero-lero.png" (slice 777 540) "dino-lane.png" (slice 3442 1620) "wario-land-unity.png" (slice 3584 2324) "paste-append.png" (slice 830 834) "geopackage-replacer.png" (slice 2048 1014) "panorama-educacao.png" (slice 2048 1177) }}{{ with index $dimensions (path.Base .) }} width="{{ index . 0 }}" height="{{ index . 1 }}"{{ end }}>
       {{ else }}
         <div class="project-card__placeholder" aria-hidden="true">{{ substr $project.name 0 2 | upper }}</div>
       {{ end }}

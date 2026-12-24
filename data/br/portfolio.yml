@@ -2,6 +2,8 @@ portfolioitems:
   - title: Em destaque
     portfolioitem:
       - name: Paste Append
+        image: "/images/portfolio/paste-append.png"
+        imageContain: true
         status: "Prévia para testes locais"
         description: "Extensão para Chrome que anexa o texto da área de transferência ao final do rascunho atual no ChatGPT, sem enviar a mensagem."
         repo: paste-append
@@ -11,6 +13,8 @@ portfolioitems:
           - TypeScript
           - Vue 3
       - name: Panorama da Educação
+        image: "/images/portfolio/panorama-educacao.png"
+        imageContain: true
         status: "Projeto de código aberto"
         description: "Ferramenta para explorar dados da infraestrutura das escolas brasileiras e acompanhar resultados oficiais do Ideb, com mapas, comparações e séries históricas."
         repo: panorama-educacao
@@ -43,6 +47,8 @@ portfolioitems:
           - mapas
           - Vue.js
       - name: GeoPackage Replacer
+        image: "/images/portfolio/geopackage-replacer.png"
+        imageContain: true
         status: "Plugin para QGIS"
         description: "Plugin para substituir GeoPackages usados em um projeto QGIS, com prévia das camadas, validação, registro das operações e cópia de segurança."
         link: "https://plugins.qgis.org/plugins/geopackage_replacer/"
